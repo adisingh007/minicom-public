@@ -2,6 +2,17 @@
   margin-top: 50px;
 }
 
+.chat-row {
+  padding: 4px 0;
+  border-bottom: 1px solid #eee;
+}
+
+#messages {
+  max-height: 320px;
+  overflow-y: auto;
+  background: white;
+}
+
 .list-group-item:hover {
   background-color: #E0F0FF;
   cursor: pointer;
