@@ -1,7 +1,7 @@
 class Foo {
   constructor() {
     this.apiBase = 'http://localhost:3000';
-    this.senderUserId = 1; // Customer A
+    this.currentCustomerId = 1;
     this.pollEveryMs = 3000;
 
     $(document).ready(() => {
@@ -10,6 +10,14 @@ class Foo {
   }
 
   mount() {
+    $('#customer-select').val(String(this.currentCustomerId));
+
+    $('#customer-select').on('change', () => {
+      this.currentCustomerId = Number($('#customer-select').val());
+      $('#messages').empty();
+      this.refresh();
+    });
+
     $('#send-form').on('submit', (e) => {
       e.preventDefault();
       this.sendMessage();
@@ -19,9 +27,21 @@ class Foo {
     setInterval(() => this.refresh(), this.pollEveryMs);
   }
 
+  threadCustomerId(message) {
+    if (message.customer_id) {
+      return Number(message.customer_id);
+    }
+    return Number(message.user_id);
+  }
+
   refresh() {
     return $.getJSON(`${this.apiBase}/messages`)
-      .then((data) => this.renderMessages((data && data.messages) || []))
+      .then((data) => {
+        const messages = ((data && data.messages) || []).filter(
+          (m) => this.threadCustomerId(m) === this.currentCustomerId
+        );
+        this.renderMessages(messages);
+      })
       .catch(() => {
         $('#messages').text('Unable to load messages. Is the backend running on :3000?');
       });
@@ -37,7 +57,11 @@ class Foo {
       url: `${this.apiBase}/messages`,
       method: 'POST',
       contentType: 'application/json',
-      data: JSON.stringify({ user_id: this.senderUserId, content }),
+      data: JSON.stringify({
+        user_id: this.currentCustomerId,
+        customer_id: this.currentCustomerId,
+        content,
+      }),
     })
       .then(() => this.refresh())
       .catch(() => {

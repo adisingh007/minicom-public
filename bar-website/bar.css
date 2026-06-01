@@ -2,6 +2,23 @@
   margin-top: 50px;
 }
 
+.inbox-layout {
+  display: flex;
+  gap: 12px;
+  min-height: 420px;
+}
+
+.inbox-sidebar {
+  flex: 0 0 260px;
+  margin: 0;
+  padding: 12px;
+}
+
+.inbox-chat {
+  flex: 1;
+  min-width: 0;
+}
+
 .chat-row {
   padding: 4px 0;
   border-bottom: 1px solid #eee;
@@ -13,8 +30,12 @@
   background: white;
 }
 
+#customer-items .list-group-item.active {
+  background-color: #e0f0ff;
+}
+
 .list-group-item:hover {
-  background-color: #E0F0FF;
+  background-color: #e0f0ff;
   cursor: pointer;
 }
 

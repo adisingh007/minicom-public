@@ -24,26 +24,31 @@
 
   <body>
     <div class="navbar navbar-inverse navbar-fixed-top" role="navigation">
-      <div class="container">
+      <div class="container-fluid">
         <div class="page-header">
-          <h1>Bar Website</h1>
+          <h1>Agent Inbox</h1>
         </div>
       </div>
     </div>
 
-    <div id="page-content" class="container">
-      <div class="row">
-        <div class="col-md-8 col-md-offset-2">
-          <h3>Agent Chat</h3>
+    <div id="page-content" class="container-fluid">
+      <div class="inbox-layout">
+        <aside id="customer-list" class="inbox-sidebar well">
+          <h4>Customers</h4>
+          <ul id="customer-items" class="list-group"></ul>
+        </aside>
+
+        <section class="inbox-chat">
+          <h4 id="active-customer-label">Select a customer</h4>
           <div id="messages" class="well"></div>
 
           <form id="send-form" class="form-inline">
             <div class="form-group" style="width: 100%;">
-              <input id="message-input" type="text" class="form-control" style="width: 80%;" placeholder="Type a reply..." />
-              <button id="send-button" type="submit" class="btn btn-primary">Send</button>
+              <input id="message-input" type="text" class="form-control" style="width: 80%;" placeholder="Type a reply..." disabled />
+              <button id="send-button" type="submit" class="btn btn-primary" disabled>Send</button>
             </div>
           </form>
-        </div>
+        </section>
       </div>
     </div>
   </body>
